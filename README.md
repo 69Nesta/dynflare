@@ -72,6 +72,20 @@ For more logs, set `RUST_LOG=dynflare=debug`.
 
 ### systemd
 
+The Makefile does it for you:
+
+```bash
+make                          # build (as your user)
+sudo make install-service     # binary in /usr/local/bin, unit, /etc/dynflare.env
+sudoedit /etc/dynflare.env    # set CF_API_TOKEN and CF_ZONE_ID
+sudo make enable              # start now and on boot
+make logs                     # follow the logs
+```
+
+Use `PREFIX=/usr` to install to `/usr/bin`, `sudo make install` for the binary only, and `sudo make uninstall` to remove it (your `/etc/dynflare.env` is kept). Run `make help` for every target.
+
+Or set it up by hand:
+
 ```ini
 # /etc/systemd/system/dynflare.service
 [Unit]
